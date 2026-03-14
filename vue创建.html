@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+
+<body>
+  <div id="box">
+    <h1> {{ message }} </h1>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    // 1. 使用 createApp 函数创建一个应用实例
+    //    createApp 的参数是你的根组件选项
+    const app = Vue.createApp({
+      // 2. 定义组件的数据
+      data() {
+        return {
+          message: 'lalala'
+        }
+      }
+    });
+
+    // 3. 使用 mount 方法将应用挂载到指定的 DOM 元素上
+    app.mount('#box');
+  </script>
+</body>
+
+</html>

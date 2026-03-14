@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- 用于与选择的对象绑定，双向绑定 -->
+  <div id="app">
+    <input type="text" v-model="searchItem.name">
+    <input type="text" v-model="searchItem.age">
+    <br>
+    {{searchItem}}
+  </div>
+  <table id="app">
+
+    <thead>
+      <th>序号</th>
+      <th>姓名</th>
+      <th>年龄</th>
+    </thead>
+    <tbody>
+      <tr v-for="(item,index) in List" key="item.id">
+        <!-- 如果向访问序号，加个index 再加个括号括起来即可，他与item的id不同，只关注for遍历的顺序 -->
+        <td>{{index + 1}}</td>
+        <td>{{item.name}}</td>
+        <td>{{item.age}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+</body>
+<script type="module">
+  import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+  createApp({
+    data() {
+      return {
+        searchItem: {
+          "name": '',
+          "age": ''
+        },
+        List: [
+          { "id": 1, "name": "li", "age": 10 },
+          { "id": 2, "name": "wang", "age": 20 }
+        ]
+      }
+    }
+  }).mount("#app");
+</script>
+
+</html>
